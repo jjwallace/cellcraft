@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cellcraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-ZH3Wv-Ce.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-s5Xw1AUj.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="vignette"></div>
+    <svg id="overlay"><g id="leaders"></g></svg>
+    <div id="callouts"></div>
+
+    <div id="sheet"></div>
+
+    <header id="head">
+      <h1>Cell Craft <span>· general arrangement</span></h1>
+      <p>Drag a callout to change it. Shift drags finer, double-click to type a value.</p>
+    </header>
+
+    <nav id="tools">
+      <div class="group" id="presets"></div>
+      <div class="group">
+        <button id="spin" class="on" title="Turntable">spin</button>
+        <button id="boil" class="on" title="Line boil">boil</button>
+        <button id="xray" class="on" title="See-through">x-ray</button>
+        <button id="wind" class="on" title="Wind particles">wind</button>
+        <button id="theme" title="Blueprint or marker on paper">paper</button>
+        <button id="fit" title="Frame the wing">fit</button>
+      </div>
+      <div class="group">
+        <button id="rust" title="Copy as vibeglider WingParams">copy rust</button>
+        <button id="link" title="Copy a link to this wing">copy link</button>
+      </div>
+    </nav>
+
+    <section id="toprow" class="panels">
+      <figure>
+        <div class="plot"><svg id="front" viewBox="0 0 260 100"></svg><canvas class="flow"></canvas></div>
+        <figcaption>view B · front · arc</figcaption>
+      </figure>
+      <figure>
+        <div class="plot"><svg id="side" viewBox="0 0 260 100"></svg><canvas class="flow"></canvas></div>
+        <figcaption>view C · side · centre-line airflow</figcaption>
+      </figure>
+      <figure>
+        <div class="plot"><svg id="spanwise" viewBox="0 0 260 100"></svg></div>
+        <figcaption>spanwise · chord · twist · t/c</figcaption>
+      </figure>
+    </section>
+
+    <section id="insets" class="panels">
+      <figure>
+        <div class="plot"><svg id="section" viewBox="0 0 260 110"></svg><canvas class="flow"></canvas></div>
+        <figcaption>section A–A · root rib</figcaption>
+      </figure>
+      <figure>
+        <div class="plot"><svg id="plan" viewBox="0 0 260 110"></svg><canvas class="flow"></canvas></div>
+        <figcaption>plan · laid flat</figcaption>
+      </figure>
+    </section>
+
+    <section id="flight">
+      <div class="title">flight state</div>
+      <label>brake L <input type="range" id="brakeL" min="0" max="1" step="0.01" value="0" /></label>
+      <label>brake R <input type="range" id="brakeR" min="0" max="1" step="0.01" value="0" /></label>
+      <label>ears L <input type="range" id="foldL" min="0" max="0.6" step="0.01" value="0" /></label>
+      <label>ears R <input type="range" id="foldR" min="0" max="0.6" step="0.01" value="0" /></label>
+      <button id="resetFlight">trim</button>
+    </section>
+
+    <table id="titleblock">
+      <tbody>
+        <tr><td colspan="2" class="big">VIBE GLIDER</td><td>DWG</td><td>WG-001</td></tr>
+        <tr><td>flat area</td><td id="tb-fa"></td><td>proj area</td><td id="tb-pa"></td></tr>
+        <tr><td>flat AR</td><td id="tb-far"></td><td>proj AR</td><td id="tb-par"></td></tr>
+        <tr><td>proj span</td><td id="tb-ps"></td><td>flat/proj</td><td id="tb-fr"></td></tr>
+        <tr><td>scale</td><td>NTS</td><td>date</td><td id="tb-date"></td></tr>
+      </tbody>
+    </table>
+
+    <div id="toast"></div>
+  </body>
+</html>
